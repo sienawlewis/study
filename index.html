@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Buddy</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- FullCalendar Library -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css"
+    rel="stylesheet"
+  >
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+</head>
+
+<body>
+
+  <!-- ✅ FIXED HEADER -->
+  <header>
+    <nav>
+      <button data-page="dashboard" class="nav-btn active" type="button">Dashboard</button>
+      <button data-page="notes" class="nav-btn" type="button">Notes</button>
+      <button data-page="focus" class="nav-btn" type="button">Focus / Timer</button>
+      <button data-page="ai" class="nav-btn" type="button">AI Helper</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ✅ DASHBOARD -->
+    <section id="dashboard" class="page-section">
+      <div class="dashboard-layout">
+
+        <!-- ✅ LEFT SIDEBAR -->
+        <div class="sidebar-area">
+
+          <!-- ✅ TASKS -->
+          <h3>Tasks</h3>
+          <button id="open-task-modal-btn" type="button" class="sidebar-add-btn">Add Task</button>
+          <div id="task-list" class="sidebar-list"></div>
+
+          <!-- ✅ REMINDERS -->
+          <h3>Reminders</h3>
+          <button id="open-reminder-modal-btn" type="button" class="sidebar-add-btn">Add Reminder</button>
+          <div id="reminder-list" class="sidebar-list"></div>
+
+          <!-- ✅ PROGRESS TRACKER (placeholder for later AI integration) -->
+          <h3>Progress Tracker</h3>
+          <input type="range" id="progress-slider" min="0" max="100" value="0">
+          <p id="progress-value">0%</p>
+
+          <!-- ✅ DAILY QUOTE -->
+          <h3>Daily Quote</h3>
+          <div id="quote-box">
+            <p id="quote-text">Your quote will go here.</p>
+          </div>
+
+        </div>
+
+        <!-- ✅ RIGHT SIDE: CALENDAR -->
+        <div class="calendar-area">
+          <div class="calendar-header-row">
+            <h2>Calendar</h2>
+           <select id="calendar-view-select">
+  <option value="dayGridMonth">Month</option>
+  <option value="dayGridWeek">Week</option>
+  <option value="dayGridDay">Day</option>
+  <option value="listWeek">Agenda</option>
+</select>
+          </div>
+          <div id="calendar"></div>
+        </div>
+
+      </div>
+
+      <!-- ✅ CALENDAR CREATE MODAL -->
+      <div id="calendar-create-overlay" class="hidden">
+        <div id="calendar-create-modal">
+          <h3>Create / Edit Event or Task</h3>
+
+          <label>
+            Title
+            <input type="text" id="cal-input-title">
+          </label>
+
+          <label>
+            Description
+            <textarea id="cal-input-description"></textarea>
+          </label>
+
+          <label>
+            Date
+            <input type="date" id="cal-input-date">
+          </label>
+
+          <label>
+            Class
+            <select id="cal-input-class"></select>
+          </label>
+
+          <label>
+            Type
+            <select id="cal-input-type">
+              <option value="event">Event</option>
+              <option value="task">Task</option>
+              <option value="personal">Personal</option>
+            </select>
+          </label>
+
+          <div class="calendar-modal-actions">
+            <button type="button" id="cal-create-cancel">Cancel</button>
+            <button type="button" id="cal-create-save">Save</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ CALENDAR DETAIL MODAL -->
+      <div id="calendar-detail-overlay" class="hidden">
+        <div id="calendar-detail-modal">
+          <h3 id="cal-detail-title"></h3>
+          <p id="cal-detail-class"></p>
+          <p id="cal-detail-date"></p>
+          <p id="cal-detail-description"></p>
+          <p id="cal-detail-type"></p>
+          <p id="cal-detail-status"></p>
+
+          <div class="calendar-modal-actions">
+            <button type="button" id="cal-detail-close">Close</button>
+            <button type="button" id="cal-detail-complete">Mark Complete</button>
+            <button type="button" id="cal-detail-edit">Edit</button>
+            <button type="button" id="cal-detail-delete">Delete</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ TASK / REMINDER MODAL -->
+      <div id="task-reminder-overlay" class="hidden">
+        <div id="task-reminder-modal">
+          <h3 id="task-reminder-title">Create Task</h3>
+
+          <label>
+            Title
+            <input type="text" id="tr-input-title">
+          </label>
+
+          <label>
+            Description
+            <textarea id="tr-input-description"></textarea>
+          </label>
+
+          <label>
+            Category
+            <select id="tr-input-category">
+              <option value="personal">Personal</option>
+              <option value="school">School / Class</option>
+            </select>
+          </label>
+
+          <label id="tr-class-label" class="hidden">
+            Class
+            <select id="tr-input-class"></select>
+          </label>
+
+          <label id="tr-date-label" class="hidden">
+            Date
+            <input type="date" id="tr-input-date">
+          </label>
+
+          <div class="calendar-modal-actions">
+            <button type="button" id="tr-cancel-btn">Cancel</button>
+            <button type="button" id="tr-save-btn">Save</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ✅ NOTES PAGE -->
+    <section id="notes" class="page-section" style="display:none;">
+
+      <h2>Notes</h2>
+
+      <div id="notes-topbar">
+        <input id="notes-search" type="text" placeholder="Search classes, units, notes...">
+      </div>
+
+      <button id="notes-back-btn" type="button" style="display:none;">← Back</button>
+
+      <div id="class-grid" class="grid"></div>
+      <div id="unit-grid" class="grid" style="display:none;"></div>
+      <div id="notes-grid" class="grid" style="display:none;"></div>
+
+      <input
+        id="upload-input"
+        type="file"
+        accept="image/*,application/pdf"
+        capture="environment"
+        style="display:none;"
+      >
+
+      <div id="note-viewer-overlay" class="hidden">
+        <div id="note-viewer">
+          <div id="note-viewer-header">
+            <span id="note-viewer-title"></span>
+            <div id="note-viewer-controls">
+              <button id="note-save-btn" type="button">Save</button>
+              <button id="note-rename-btn" type="button">Rename</button>
+              <button id="note-delete-btn" type="button">Delete</button>
+              <button id="note-ai-btn" type="button">Send to AI</button>
+              <button id="note-close-btn" type="button">Close</button>
+            </div>
+          </div>
+          <div id="note-viewer-body"></div>
+        </div>
+      </div>
+
+      <div id="class-modal-overlay" class="hidden">
+        <div id="class-modal">
+          <h3 id="class-modal-title">Class</h3>
+
+          <label>
+            Class name
+            <input type="text" id="class-name-input">
+          </label>
+
+          <label>
+            Description
+            <textarea id="class-description-input"></textarea>
+          </label>
+
+          <div class="color-row">
+            <div class="color-input-group">
+              <label>
+                Color picker
+                <input type="color" id="class-color-picker">
+              </label>
+            </div>
+            <div class="color-input-group">
+              <label>
+                Hex color
+                <input type="text" id="class-color-hex" placeholder="#4CAF50">
+              </label>
+            </div>
+          </div>
+
+          <div class="notes-modal-actions">
+            <button type="button" id="class-modal-cancel">Cancel</button>
+            <button type="button" id="class-modal-save">Save</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="unit-modal-overlay" class="hidden">
+        <div id="unit-modal">
+          <h3 id="unit-modal-title">Unit</h3>
+
+          <label>
+            Unit name
+            <input type="text" id="unit-name-input">
+          </label>
+
+          <label>
+            Description
+            <textarea id="unit-description-input"></textarea>
+          </label>
+
+          <div class="notes-modal-actions">
+            <button type="button" id="unit-modal-cancel">Cancel</button>
+            <button type="button" id="unit-modal-save">Save</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ✅ FOCUS PAGE -->
+    <section id="focus" class="page-section" style="display:none;">
+
+      <div id="clock-card">
+        <h2 id="big-clock">--:--:--</h2>
+        <p id="focus-quote">"Stay focused. Stay consistent."</p>
+      </div>
+
+      <button id="toggle-tools" type="button">Hide Tools</button>
+
+      <div id="focus-tools">
+
+        <div class="tool-box" draggable="true" id="stopwatch-box">
+          <div class="tool-header">
+            <h3>Stopwatch</h3>
+            <button class="fullscreen-btn" type="button">⛶</button>
+          </div>
+          <div class="tool-content" id="stopwatch-content">
+            00:00:00
+            <br>
+            <button id="sw-start" type="button">Start</button>
+            <button id="sw-stop" type="button">Stop</button>
+            <button id="sw-reset" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="tool-box" draggable="true" id="custom-timer-box">
+          <div class="tool-header">
+            <h3>Custom Timer</h3>
+            <button class="fullscreen-btn" type="button">⛶</button>
+          </div>
+          <div class="tool-content">
+            <input id="ct-minutes" type="number" placeholder="Minutes">
+            <button id="ct-start" type="button">Start</button>
+            <button id="ct-pause" type="button">Pause</button>
+            <button id="ct-reset" type="button">Reset</button>
+            <div id="ct-display">00:00</div>
+          </div>
+        </div>
+
+        <div class="tool-box" draggable="true" id="study-box">
+          <div class="tool-header">
+            <h3>Study Session Timer</h3>
+            <button class="fullscreen-btn" type="button">⛶</button>
+          </div>
+          <div class="tool-content">
+            <input id="study-min" type="number" placeholder="Study (min)">
+            <input id="break-min" type="number" placeholder="Break (min)">
+            <button id="study-start" type="button">Start</button>
+            <button id="study-reset" type="button">Reset</button>
+            <div id="study-display">Ready</div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ✅ AI PAGE -->
+    <section id="ai" class="page-section" style="display:none;">
+      <h2>AI Assistant</h2>
+      <div id="chat-window"></div>
+      <div id="chat-controls">
+        <input id="chat-input" type="text" placeholder="Type a message...">
+        <button id="chat-send-btn" type="button">Send</button>
+      </div>
+    </section>
+
+  </main>
+<script src="aiBrain.js"></script>
+<script src="app.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+<!-- Settings Gear Icon (AI Page Only) -->
+<div id="ai-settings-gear">⚙️</div>
+
+<!-- AI Settings Modal -->
+<div id="ai-settings-overlay" class="hidden">
+  <div id="ai-settings-modal">
+    <h2>AI Settings</h2>
+
+    <div class="ai-setting-row">
+      <span>Device:</span>
+      <span id="ai-device-label"></span>
+    </div>
+
+    <div class="ai-setting-row">
+      <span>School Hours:</span>
+      <span>07:00–14:20 (Mon–Fri)</span>
+    </div>
+
+    <div class="ai-setting-row">
+      <span>Current Status:</span>
+      <span id="ai-status-label"></span>
+    </div>
+
+    <div class="ai-setting-row" id="ai-override-row">
+      <span>Override school lock (Mac only)</span>
+      <label class="switch">
+        <input type="checkbox" id="ai-override-toggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <button id="ai-settings-close">Close</button>
+  </div>
+</div>
+
+
+

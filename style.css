@@ -1,0 +1,536 @@
+/* === GLOBAL LAYOUT === */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #fafafa;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: #ffffff;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  z-index: 1000;
+}
+
+nav {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #e0e0e0;
+}
+
+.nav-btn.active {
+  background: #1976d2;
+  color: white;
+}
+
+main {
+  padding-top: 60px;
+}
+
+/* === DASHBOARD LAYOUT === */
+#dashboard {
+  height: calc(100vh - 60px);
+  overflow: hidden;
+}
+
+.dashboard-layout {
+  display: flex;
+  height: 100%;
+  padding: 20px;
+  gap: 20px;
+}
+
+/* === SIDEBAR === */
+.sidebar-area {
+  width: 260px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.sidebar-add-btn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: none;
+  background: #1976d2;
+  color: white;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+
+.sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* === TASKS & REMINDERS ITEMS === */
+.task-item,
+.reminder-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f5f5f5;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border-left: 6px solid #ccc;
+  position: relative;
+}
+
+.task-item.completed {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.task-checkbox {
+  width: 18px;
+  height: 18px;
+}
+
+.reminder-date {
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.reminder-past-due {
+  border-left-color: #d9534f !important;
+  background: #ffe5e5 !important;
+}
+
+/* === DAILY QUOTE === */
+#quote-box {
+  background: #fff7e6;
+  border-left: 6px solid #ffb84d;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+#quote-text {
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* === CALENDAR AREA === */
+.calendar-area {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.calendar-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+#calendar-view-select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+}
+
+#calendar {
+  flex: 1;
+  min-height: 0;
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* FullCalendar height fix */
+.fc {
+  height: 100%;
+}
+
+.fc-scrollgrid,
+.fc-daygrid-body,
+.fc-daygrid-body table {
+  height: 100% !important;
+}
+
+/* === MODALS (Calendar + Tasks/Reminders + Notes) === */
+.hidden {
+  display: none;
+}
+
+#calendar-create-overlay,
+#calendar-detail-overlay,
+#task-reminder-overlay,
+#class-modal-overlay,
+#unit-modal-overlay,
+#note-viewer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 900;
+}
+
+#calendar-create-modal,
+#calendar-detail-modal,
+#task-reminder-modal,
+#class-modal,
+#unit-modal {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  width: 360px;
+  max-width: 90vw;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#task-reminder-modal h3,
+#calendar-create-modal h3,
+#calendar-detail-modal h3 {
+  margin: 0 0 4px 0;
+}
+
+#task-reminder-modal label,
+#calendar-create-modal label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+
+#task-reminder-modal input,
+#task-reminder-modal textarea,
+#task-reminder-modal select,
+#calendar-create-modal input,
+#calendar-create-modal textarea,
+#calendar-create-modal select {
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 6px 8px;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.calendar-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.calendar-modal-actions button {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  background: #e0e0e0;
+  cursor: pointer;
+}
+
+/* === NOTES PAGE === */
+#notes {
+  padding: 20px;
+}
+
+#notes-topbar {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+#notes-search {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+#notes-back-btn {
+  margin-bottom: 16px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #ddd;
+  cursor: pointer;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.card,
+.add-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  transition: 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+
+.card:hover,
+.add-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.card-color {
+  height: 8px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.add-card-icon {
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.add-card-label {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.delete-btn,
+.edit-btn {
+  position: absolute;
+  top: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  cursor: pointer;
+  opacity: 0.5;
+}
+
+.delete-btn:hover,
+.edit-btn:hover {
+  opacity: 1;
+}
+
+/* === NOTE VIEWER === */
+#note-viewer {
+  background: #fff;
+  border-radius: 12px;
+  width: 80vw;
+  height: 80vh;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+#note-viewer-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+#note-viewer-body {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+#note-viewer-body iframe,
+#note-viewer-body img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* === FOCUS PAGE === */
+#focus {
+  height: calc(100vh - 60px);
+  overflow: hidden;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#clock-card {
+  text-align: center;
+  padding: 30px;
+  width: 480px;
+  max-width: 90vw;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  background: #f8f8f8;
+  margin-bottom: 20px;
+}
+
+#toggle-tools {
+  margin-bottom: 20px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #1976d2;
+  color: white;
+  cursor: pointer;
+}
+
+#focus-tools {
+  position: absolute;
+  bottom: 20px;
+  display: flex;
+  gap: 20px;
+}
+
+.tool-box {
+  width: 260px;
+  height: 200px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 8px;
+  background: #f8f8f8;
+}
+
+/* === AI PAGE === */
+#chat-window {
+  height: 60vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px;
+  border: 1px solid #ddd;
+}
+
+#chat-controls {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+#chat-input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+.hidden {
+  display: none !important;
+}
+
+
+/* Gear icon */
+#ai-settings-gear {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 22px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: 0.2s;
+}
+#ai-settings-gear:hover {
+  opacity: 1;
+}
+
+/* Overlay */
+#ai-settings-overlay.hidden {
+  display: none;
+}
+#ai-settings-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5000;
+}
+
+/* Modal */
+#ai-settings-modal {
+  background: white;
+  padding: 25px;
+  width: 350px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.ai-setting-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0;
+}
+
+/* Toggle switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 24px;
+}
+.switch input {
+  display: none;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #ccc;
+  border-radius: 24px;
+  transition: 0.3s;
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+input:checked + .slider {
+  background-color: #4CAF50;
+}
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+
+
